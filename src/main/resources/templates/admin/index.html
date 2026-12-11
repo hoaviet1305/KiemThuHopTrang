@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Quản trị — QLHV Academy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a th:href="@{/admin}" class="brand"><div class="brand-icon"><i class="fa-solid fa-sliders"></i></div><span>QLHV Admin CMS</span></a>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a th:href="@{/}" class="btn btn-outline btn-sm"><i class="fa-solid fa-globe"></i> Xem trang chủ</a>
+      <a th:href="@{/logout}" class="btn btn-danger btn-sm"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="margin-top:32px; margin-bottom:56px;">
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:28px;">
+    <div class="panel" style="margin-bottom:0;"><div style="color:var(--text-muted); font-size:0.85rem;">Danh mục</div><div style="font-size:1.8rem; font-weight:800; color:var(--primary);" th:text="${#lists.size(danhMucs)}">0</div></div>
+    <div class="panel" style="margin-bottom:0;"><div style="color:var(--text-muted); font-size:0.85rem;">Bài học</div><div style="font-size:1.8rem; font-weight:800; color:var(--secondary);" th:text="${#lists.size(baiHocs)}">0</div></div>
+    <div class="panel" style="margin-bottom:0;"><div style="color:var(--text-muted); font-size:0.85rem;">Interactive Labs</div><div style="font-size:1.8rem; font-weight:800; color:var(--success);" th:text="${#lists.size(labs)}">0</div></div>
+    <div class="panel" style="margin-bottom:0;"><div style="color:var(--text-muted); font-size:0.85rem;">Câu hỏi trắc nghiệm</div><div style="font-size:1.8rem; font-weight:800; color:var(--warning);" th:text="${#lists.size(tracNghiems)}">0</div></div>
+  </div>
+
+  <div class="panel">
+    <h2 class="section-title" style="margin-bottom:16px;"><i class="fa-solid fa-folder-tree"></i> Quản lý Danh mục (DANHMUC)</h2>
+    <form th:action="@{/admin/danhmuc/save}" method="post" style="display:grid; grid-template-columns:100px 1fr 180px auto; gap:10px; margin-bottom:20px;">
+      <input type="number" name="maDM" class="form-control" placeholder="Mã DM" required>
+      <input type="text" name="tenDanhMuc" class="form-control" placeholder="Tên danh mục mới..." required>
+      <input type="text" name="iconURL" class="form-control" placeholder="Icon (vd: fa-code)" value="fa-book">
+      <button type="submit" class="btn btn-primary">Lưu danh mục</button>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mã DM</th><th>Tên danh mục</th><th>Icon Class</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          <tr th:each="dm : ${danhMucs}">
+            <td th:text="${dm.maDM}">1</td>
+            <td th:text="${dm.tenDanhMuc}">UI/UX</td>
+            <td><code th:text="${dm.iconURL}">fa-palette</code></td>
+            <td><form th:action="@{'/admin/danhmuc/delete/' + ${dm.maDM}}" method="post" style="display:inline;"><button type="submit" class="btn btn-danger btn-sm">Xóa</button></form></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 class="section-title" style="margin-bottom:16px;"><i class="fa-solid fa-book-open"></i> Thêm / Cập nhật Bài học (BAIHOC)</h2>
+    <form th:action="@{/admin/baihoc/save}" method="post" style="display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin-bottom:24px;">
+      <div class="form-group" style="margin:0;"><label>Mã Bài học (MaBH)</label><input type="number" name="maBH" class="form-control" placeholder="Ví dụ: 105" required></div>
+      <div class="form-group" style="margin:0;"><label>Danh mục</label><select name="maDM" class="form-control" required><option th:each="dm : ${danhMucs}" th:value="${dm.maDM}" th:text="${dm.tenDanhMuc}">Danh mục</option></select></div>
+      <div class="form-group" style="margin:0; grid-column:span 2;"><label>Tên bài học</label><input type="text" name="tenBH" class="form-control" placeholder="Nhập tiêu đề bài học..." required></div>
+      <div class="form-group" style="margin:0;"><label>Link ảnh bìa (HinhAnh)</label><input type="text" name="hinhAnh" class="form-control" placeholder="https://..."></div>
+      <div class="form-group" style="margin:0;"><label>Link tài liệu/Video (LinkURL)</label><input type="text" name="linkURL" class="form-control" placeholder="https://..."></div>
+      <div class="form-group" style="margin:0; grid-column:span 2;"><label>Nội dung chi tiết bài học</label><textarea name="noiDungBH" rows="4" class="form-control" placeholder="Nhập nội dung kiến thức..." required></textarea></div>
+      <div style="grid-column:span 2;"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Lưu bài học</button></div>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mã BH</th><th>Tên bài học</th><th>Danh mục</th><th>Thao tác</th></tr></thead>
+        <tbody>
+          <tr th:each="bh : ${baiHocs}">
+            <td th:text="${bh.maBH}">101</td>
+            <td><a th:href="@{'/baihoc/' + ${bh.maBH}}" style="color:var(--primary); font-weight:600;" th:text="${bh.tenBH}">Tên bài học</a></td>
+            <td th:text="${bh.danhMuc != null ? bh.danhMuc.tenDanhMuc : '-'}">Danh mục</td>
+            <td><form th:action="@{'/admin/baihoc/delete/' + ${bh.maBH}}" method="post" style="display:inline;"><button type="submit" class="btn btn-danger btn-sm">Xóa</button></form></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

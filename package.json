@@ -1,0 +1,16 @@
+{
+  "name": "qlhv-white-box-tests",
+  "private": true,
+  "scripts": {
+    "test": "jest --runInBand --coverage"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverage": true,
+    "collectCoverageFrom": ["src/main/resources/static/js/app.js"]
+  }
+}

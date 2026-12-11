@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QLHV Academy — Nền tảng Học tập Tương tác UI/UX & Lập trình</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a th:href="@{/}" class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <span>QLHV Academy</span>
+    </a>
+    <nav class="nav-links">
+      <a th:href="@{/}" class="nav-link active">Trang chủ</a>
+      <a th:each="dm : ${danhMucs}" th:href="@{'/danhmuc/' + ${dm.maDM}}" class="nav-link" th:text="${dm.tenDanhMuc}">Danh mục</a>
+    </nav>
+    <div>
+      <a th:href="@{/admin}" class="btn btn-outline btn-sm"><i class="fa-solid fa-shield-halved"></i> Quản trị</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-badge"><i class="fa-solid fa-sparkles"></i> Hệ thống học tập tương tác KTPM Nhóm 12</div>
+      <h1>Học Thiết kế UI/UX & Lập trình qua Thực hành Trực tiếp</h1>
+      <p>Khám phá bài giảng trực quan, phòng thí nghiệm tương tác (Interactive Lab), bộ tài nguyên thiết kế và trắc nghiệm chấm điểm tức thì.</p>
+      <form th:action="@{/}" method="get" class="search-box">
+        <input type="text" name="q" th:value="${searchQuery}" placeholder="Tìm kiếm bài học UI/UX, CSS Grid, SQL, Spring Boot...">
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Tìm kiếm</button>
+      </form>
+    </div>
+    <div class="stats-card">
+      <div class="stat-item"><div class="stat-value" th:text="${#lists.size(baiHocs)}">4</div><div class="stat-label">Bài giảng chuyên sâu</div></div>
+      <div class="stat-item"><div class="stat-value" th:text="${totalLabs}">3</div><div class="stat-label">Interactive Labs</div></div>
+      <div class="stat-item"><div class="stat-value" th:text="${totalQuizzes}">2</div><div class="stat-label">Câu hỏi trắc nghiệm</div></div>
+      <div class="stat-item"><div class="stat-value" th:text="${totalResources}">3</div><div class="stat-label">Tài nguyên tải về</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="section-header">
+    <h2 class="section-title"><i class="fa-solid fa-layer-group" style="color:var(--primary)"></i> Danh mục chuyên đề</h2>
+  </div>
+  <div class="category-pills">
+    <a th:href="@{/}" class="cat-pill active"><i class="fa-solid fa-border-all"></i> Tất cả bài học</a>
+    <a th:each="dm : ${danhMucs}" th:href="@{'/danhmuc/' + ${dm.maDM}}" class="cat-pill">
+      <i class="fa-solid" th:classappend="${dm.iconURL != null ? dm.iconURL : 'fa-book'}"></i>
+      <span th:text="${dm.tenDanhMuc}">Tên danh mục</span>
+    </a>
+  </div>
+
+  <div class="section-header">
+    <h2 class="section-title">
+      <span th:if="${searchQuery != ''}" th:text="'Kết quả tìm kiếm cho: ' + ${searchQuery}">Kết quả</span>
+      <span th:if="${searchQuery == ''}">Bài học mới cập nhật</span>
+    </h2>
+    <span style="color:var(--text-muted); font-size:0.9rem" th:text="${#lists.size(baiHocs)} + ' bài học'">0 bài học</span>
+  </div>
+
+  <div th:if="${#lists.isEmpty(baiHocs)}" class="panel" style="text-align:center; padding:48px;">
+    <p style="color:var(--text-muted); margin-bottom:16px;">Không tìm thấy bài học phù hợp với từ khóa của bạn.</p>
+    <a th:href="@{/}" class="btn btn-primary">Xem tất cả bài học</a>
+  </div>
+
+  <div class="cards-grid" th:unless="${#lists.isEmpty(baiHocs)}">
+    <article class="card" th:each="bh : ${baiHocs}">
+      <img class="card-thumb" th:src="${bh.hinhAnh != null && !bh.hinhAnh.isEmpty() ? bh.hinhAnh : 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80'}" alt="Thumbnail bài học">
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="badge" th:text="${bh.danhMuc != null ? bh.danhMuc.tenDanhMuc : 'Chuyên đề'}">UI/UX</span>
+          <span style="color:var(--text-muted)" th:if="${bh.ngayDang != null}" th:text="${#temporals.format(bh.ngayDang, 'dd/MM/yyyy')}">14/05/2026</span>
+        </div>
+        <h3 class="card-title"><a th:href="@{'/baihoc/' + ${bh.maBH}}" th:text="${bh.tenBH}">Tiêu đề bài học</a></h3>
+        <p class="card-excerpt" th:text="${bh.noiDungBH}">Tóm tắt nội dung bài học...</p>
+        <div class="card-footer">
+          <span><i class="fa-solid fa-flask"></i> <span th:text="${#lists.size(bh.interactiveLabs)}">0</span> Lab &nbsp;•&nbsp; <i class="fa-solid fa-circle-question"></i> <span th:text="${#lists.size(bh.tracNghiems)}">0</span> Quiz</span>
+          <a th:href="@{'/baihoc/' + ${bh.maBH}}" class="btn btn-primary btn-sm">Vào học <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <div><strong>QLHV Academy</strong> — Dự án KTPM Nhóm 12 (Spring Boot 4 &amp; Thymeleaf)</div>
+    <div>Thiết kế giao diện UI/UX chuẩn Responsive</div>
+  </div>
+</footer>
+</body>
+</html>
