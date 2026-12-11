@@ -7,3 +7,42 @@
    - **Trang chủ học viên:** `http://localhost:8081`
    - **Trang quản trị (CMS):** `http://localhost:8081/admin` (Tài khoản: `admin` / `admin123`)
    - **H2 Database Console:** `http://localhost:8081/h2-console`
+
+## Chạy kiểm thử hộp trắng trên máy khác
+
+### Yêu cầu
+
+- Git
+- JDK 17 trở lên; đặt `JAVA_HOME` trỏ tới JDK
+- Node.js 18 trở lên và npm
+- VS Code Extension Pack for Java nếu muốn chạy/xem test Java trong Testing Explorer
+
+### Clone dự án
+
+```bash
+git clone https://github.com/hoaviet1305/KiemThuHopTrang.git
+cd KiemThuHopTrang
+npm ci
+```
+
+### Chạy test trên Windows PowerShell
+
+```powershell
+java -version
+node --version
+.\mvnw.cmd test
+npm.cmd test
+```
+
+### Chạy test trên macOS/Linux
+
+```bash
+java -version
+node --version
+./mvnw test
+npm test
+```
+
+Test Java dùng H2 in-memory, không cần cài SQL Server. Jest tự tạo báo cáo coverage ở `coverage/lcov-report/index.html`; JaCoCo ở `target/site/jacoco/index.html` sau lệnh `mvnw test`.
+
+Trong VS Code, mở thư mục đã clone, chạy `Developer: Reload Window`, mở Testing Explorer hoặc chọn `Tasks: Run Task` rồi chạy `Test Java (JUnit)`, `Test JavaScript (Jest)` hay `Chay tat ca test`.

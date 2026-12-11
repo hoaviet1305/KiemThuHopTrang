@@ -4,7 +4,10 @@
     {
       "label": "Test Java (JUnit)",
       "type": "shell",
-      "command": "$env:JAVA_HOME='C:\\Users\\Legion\\.jdks\\openjdk-21.0.2'; $env:PATH=\"$env:JAVA_HOME\\bin;$env:PATH\"; .\\mvnw.cmd test",
+      "command": "./mvnw test",
+      "windows": {
+        "command": ".\\mvnw.cmd test"
+      },
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": [],
       "group": { "kind": "test", "isDefault": true },
@@ -17,7 +20,10 @@
     {
       "label": "Test JavaScript (Jest)",
       "type": "shell",
-      "command": "npm.cmd test -- --runInBand",
+      "command": "npm test -- --runInBand",
+      "windows": {
+        "command": "npm.cmd test -- --runInBand"
+      },
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": [],
       "group": "test",
